@@ -52,11 +52,8 @@ public final class Ticket {
 
 
         // Burda ise eger istifadechi value vermese onda TicketStatus OPEN OLARAQ QALACAQ
-        if (ticketStatus != null) {
-            this.ticketStatus = ticketStatus;
-        } else {
-            this.ticketStatus = TicketStatus.OPEN;
-        }
+
+         this.description = description == null ? "" : description;
 
         this.createdAt = LocalDateTime.now();
 
