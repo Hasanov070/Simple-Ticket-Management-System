@@ -32,7 +32,7 @@ public final class Ticket {
 
     public Ticket(Long id, String title, String description, TicketStatus ticketStatus, TicketPriority ticketPriority){
         this.id = id; // istifadechi terefinden melumat verilir
-        this.title = title; // istifadechi terefinden melumat verilir
+//        this.title = title; // istifadechi terefinden melumat verilir
         this.description = description; // istifadechi terefinden melumat verilir
         this.ticketPriority = ticketPriority; // istifadechi terefinden melumat verilir
 
@@ -48,14 +48,18 @@ public final class Ticket {
 
         // Burada Null exceptionlari qeyd edirik ki bosh qalmasinlar null value olanda error vere bilsin
 
-        if (id == null) {
-            throw new IllegalArgumentException("Ticket id must not be null");
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException("Biletin İdentifikasiya nömrəsi boş və yaxud 0 ola bilməz!");
         }
         if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Ticket title must not be empty");
+            throw new IllegalArgumentException("Biletin başlığı 0 ola bilməz!");
         }
+
+        this.title = title.trim(); // Men yuxarda comment isharesine aldim ve biz title i trim sheklinde burda yazdiq
+        // Sebeb bundan ibaretdirki, evvelce title deyerinin null olub olmadigini emin olmaliyiq ki ondan sonra trim ede bilek
+
         if (ticketPriority == null) {
-            throw new IllegalArgumentException("Ticket priority must not be null");
+            throw new IllegalArgumentException("Biletin vacibliyi boş ola bilməz!");
         }
 
 
