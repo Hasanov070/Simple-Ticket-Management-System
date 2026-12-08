@@ -36,12 +36,8 @@ public final class Ticket {
 //        this.description = description; // istifadechi terefinden melumat verilir
 
 
-        if(description == null){
-            this.description = "";
-        }
-        else{
-            this.description = description;
-        }
+        this.description = description == null ? "" : description;
+
 /*Biz biznes qaydasi olaraq bele yaziriq ki user istese description yazmaq mecburiyyetinde qalmasin ama developer
 * getter istifade eliyib ticket.getDescription().length(); cagirsa onda nullpointerexception atacacq.*/
 
@@ -52,8 +48,11 @@ public final class Ticket {
 
 
         // Burda ise eger istifadechi value vermese onda TicketStatus OPEN OLARAQ QALACAQ
-
-         this.description = description == null ? "" : description;
+        if (ticketStatus != null) {
+            this.ticketStatus = ticketStatus;
+        } else {
+            this.ticketStatus = TicketStatus.OPEN;
+        }
 
         this.createdAt = LocalDateTime.now();
 
