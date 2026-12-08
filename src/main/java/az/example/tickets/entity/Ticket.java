@@ -78,7 +78,54 @@ public final class Ticket {
                     "Biletin statusu boş ola bilməz!"
             );
         }
+
+        //OPEN den IN_PROGRESS e
+       if(this.ticketStatus == TicketStatus.OPEN && newStatus != TicketStatus.IN_PROGRESS){
+           throw new IllegalStateException(
+                   "OPEN statusundan yalnız IN_PROGRESS statusuna keçmək olar!"
+           );
+       }
+
+       if (this.ticketStatus == TicketStatus.IN_PROGRESS && newStatus != TicketStatus.CLOSED){
+           throw new IllegalStateException(
+                   "IN_PROGRESS statusundan yalnız CLOSED statusuna keçmək olar!"
+           );
+       }
+
+       if(this.ticketStatus == TicketStatus.CLOSED && newStatus != TicketStatus.OPEN){
+           throw new IllegalStateException(
+                   "CLOSED statusundan yalnız OPEN statusuna keçmək olar!"
+           );
+       }
         this.ticketStatus = newStatus;
+
+
+       /*
+ * Ticket Status Lifecycle
+ *
+ *          START
+ *            |
+ *            v
+ *       +----------+
+ *       |   OPEN   | <---------+
+ *       +----------+           |
+ *            |                 |
+ *            v                 |
+ *     +-------------+          |
+ *     | IN_PROGRESS |          | Reopen
+ *     +-------------+          |
+ *            |                 |
+ *            v                 |
+ *       +----------+           |
+ *       |  CLOSED  | ----------+
+ *       +----------+
+ *
+ * Allowed transitions:
+ * OPEN        -> IN_PROGRESS
+ * IN_PROGRESS -> CLOSED
+ * CLOSED      -> OPEN (Reopen)
+
+        */
     }
 
 
