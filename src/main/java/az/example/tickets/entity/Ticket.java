@@ -33,8 +33,23 @@ public final class Ticket {
     public Ticket(Long id, String title, String description, TicketStatus ticketStatus, TicketPriority ticketPriority){
         this.id = id; // istifadechi terefinden melumat verilir
 //        this.title = title; // istifadechi terefinden melumat verilir
-        this.description = description; // istifadechi terefinden melumat verilir
+//        this.description = description; // istifadechi terefinden melumat verilir
+
+
+        if(description == null){
+            this.description = "";
+        }
+        else{
+            this.description = description;
+        }
+/*Biz biznes qaydasi olaraq bele yaziriq ki user istese description yazmaq mecburiyyetinde qalmasin ama developer
+* getter istifade eliyib ticket.getDescription().length(); cagirsa onda nullpointerexception atacacq.*/
+
+
         this.ticketPriority = ticketPriority; // istifadechi terefinden melumat verilir
+
+
+
 
         // Burda ise eger istifadechi value vermese onda TicketStatus OPEN OLARAQ QALACAQ
         if (ticketStatus != null) {
