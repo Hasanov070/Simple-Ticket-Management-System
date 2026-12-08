@@ -22,67 +22,55 @@ public final class Ticket {
 
     private final LocalDateTime createdAt; // LocalDateTime java-da tarix ve saati saxlamaq uhcun
     // Istifade olunur. Burdada eyni qayda ile ticketin zamani yaradildiqdan sonra onu deyishmek olmaz
-
     //private olmasi sayesinde bashqa classlar bu fieldleri bir basha deyishe bilmez
-
-
-
-// Constructor, men burda bele bir yanlishiq eledim ki constructor ichine bir method yazmishdim. Bunu etmek olmaz
+    // Constructor, men burda bele bir yanlishiq eledim ki constructor ichine bir method yazmishdim. Bunu etmek olmaz
     // Biz oyrenmishdikki constructor yeni obyekt yaradilarken onun ilkin melumatlarini teyin edir.
 
     public Ticket(Long id, String title, String description, TicketStatus ticketStatus, TicketPriority ticketPriority){
-        this.id = id; // istifadechi terefinden melumat verilir
-//        this.title = title; // istifadechi terefinden melumat verilir
-//        this.description = description; // istifadechi terefinden melumat verilir
 
+        // 1. VALIDATION
 
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                    "Biletin identifikasiya nömrəsi müsbət olmalıdır!"
+            );
+        }
+
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Biletin başlığı boş ola bilməz!"
+            );
+        }
+
+        if (ticketPriority == null) {
+            throw new IllegalArgumentException(
+                    "Biletin vacibliyi boş ola bilməz!"
+            );
+        }
+
+        // MELUMATLARI QEYD EDIRIK
+
+        this.id = id;
+        this.title = title.trim();
         this.description = description == null ? "" : description;
+        this.ticketPriority = ticketPriority;
 
-/*Biz biznes qaydasi olaraq bele yaziriq ki user istese description yazmaq mecburiyyetinde qalmasin ama developer
-* getter istifade eliyib ticket.getDescription().length(); cagirsa onda nullpointerexception atacacq.*/
+        // 3. İlkin statusu müəyyən edirik
 
-
-        this.ticketPriority = ticketPriority; // istifadechi terefinden melumat verilir
-
-
-
-
-        // Burda ise eger istifadechi value vermese onda TicketStatus OPEN OLARAQ QALACAQ
         if (ticketStatus != null) {
             this.ticketStatus = ticketStatus;
         } else {
             this.ticketStatus = TicketStatus.OPEN;
         }
 
+
         this.createdAt = LocalDateTime.now();
 
-
-        // Burada Null exceptionlari qeyd edirik ki bosh qalmasinlar null value olanda error vere bilsin
-
-        if (id == null || id <= 0) {
-            throw new IllegalArgumentException("Biletin İdentifikasiya nömrəsi boş və yaxud 0 ola bilməz!");
-        }
-        if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Biletin başlığı 0 ola bilməz!");
-        }
-
-        this.title = title.trim(); // Men yuxarda comment isharesine aldim ve biz title i trim sheklinde burda yazdiq
-        // Sebeb bundan ibaretdirki, evvelce title deyerinin null olub olmadigini emin olmaliyiq ki ondan sonra trim ede bilek
-
-        if (ticketPriority == null) {
-            throw new IllegalArgumentException("Biletin vacibliyi boş ola bilməz!");
         }
 
 
-// Burada adindan da gorunduyu kimi ticketin ilkin OPEN olan adini process e gore deyishmek metodun yaziriq
-        // burada bir exception yazib deyirkki ticketin valuesi null ola bilmez
-        /* Bele bir sual yarana bilerki bes biz getter ve setter oyrenmishik onun yerine setter de istifade ede bilerdik. Niye istifade elemirik?
-        Mesele orasindadirki, kodu oxuyan adam uchun ve gelecekde lazimi deyishikler etmek uchun changeTicketStatus methodun yazmishiqki hem diger
-        developer uchun oxuyan zaman rahat olsun rahat anlaya bilsin hemde metoda elave deyishikler ede bilerik. Sadece bir funksiya uchun xidmet edir*/
 
-        }
-
-    // Yuxarida behs olunan hemin method, indi tam duzgun yerindedir.
+        // Yuxarida behs olunan hemin method, indi tam duzgun yerindedir.
     // Bu methodun esas ishi yaranmish ticketin statusunu deyishdirmekdir.
    public void changeTicketStatus(TicketStatus newStatus) {
         if (newStatus == null) {
@@ -114,11 +102,6 @@ public final class Ticket {
             this.ticketPriority = newTicketPriority;
         }
     }
-
-
-
-
-
 
 
         //Burada getter metodundan istifade ederek private valuelarimizi oxuya bilceyik
