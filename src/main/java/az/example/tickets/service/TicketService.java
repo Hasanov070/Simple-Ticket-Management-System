@@ -71,14 +71,72 @@ public class TicketService {
      return ticket;
     }
 // GetAllTickets funksiyasi.Oyrenildiyi qeder biz goruruk ki, elimizde 3 cur listing funksiyasi var
-    /* Bunlar ArrayList, LinkedList ve Hashsetdir. LinkedHashMapping istifade eledik ki, ticketlerimizi saxlasin
-    Amma getAllTicket funksiyasin biz ishledende goruruk ki bize sira uygunlugu lazimdi. Bu sebebden bize en uygun arraylist
-    olacaqdir. Linkedlist de esas ustunluk qonshulari ile elaqede oldugu uchun yeni bir data (node) elave etdiyi hallda
-    O(1) derecede ustunluk verir. Sadece bize butun listi gostermek lazim gelende ise sadece ArrayList kifayet edecekdir.
-    */
+/*
+ * Biz ticketlerimizi LinkedHashMap ichinde saxlayiriq. Bunun sebeblerinden
+ * biri odur ki, ticketler hansi sirayla elave olunubsa, hemin sira qalir.
+ * ArrayList ve LinkedList List-in novleridir. HashSet ise Set-in novudur.
+ *
+ * Burada tickets.values() bize ticketleri hemin sirayla verir.
+ * Biz de onlari yeni ArrayList-e yigib geri qaytaririq.
+ *
+ * LinkedList-in evveline ve sonuna element elave etmek O(1)-dir.
+ * Amma ortaya index ile elave etmek istesek, evvelce hemin yere
+ * chatmaliyiq. Bu da en pis halda O(n) vaxt aparir.
+ */
     public List<Ticket> getAllTickets(){
         return new ArrayList<>(tickets.values());
     }
+    /*
+     * Bu hisse yeni ArrayList yaradir ve movcud Ticket referanslarini
+     * ora kochurur. Siyahidaki referanslarla Map-deki referanslar eyni
+     * Ticket obyektlerini gosterir. Buna shallow copy deyirik.
+     *
+     * Siyahida clear() elesek, Map-den bilet silinmir. Amma siyahidaki
+     * biletin statusunu deyishsek, bu deyishiklik Map-de de gorunur.
+     *
+     * Bunu men asan dilde bele izah ederdim. Dushunun ki, bizim evlerimiz
+     * var ve bu evlerin adresleri defterde yazilib. Biz o defterin
+     * kopyasini hazirlayib dostumuza veririk. Dostum oz defterinden bir
+     * adresi silse ve yaxud yeni adres elave etse, menim defterimde
+     * hech ne deyishmez.
+     *
+     * Amma dostum gedib birinci evi boyasa, men de o eve gedende yeni
+     * rengi gorecem. Evin adresi eyni qalir, deyishen evin rengidir.
+     * Shallow copy-de de bele olur. Referanslar eyni bileti gosterir
+     * ve biletin statusunu deyishende her iki teref bunu gorur.
+     *
+     * Deep copy-de ise dushunun ki, menim hem Bakida, hem de Sumqayitda
+     * eyni gorunushlu iki ayri evim var. Dostum Sumqayitdaki evi sokub
+     * yerine magaza tikse, Bakidaki ev oldugu kimi qalacaq. Kodda da
+     * her bilet uchun ayri Ticket obyekti yaratsaq, kopyadaki biletin
+     * statusunu deyishmek orijinal bilete tesir etmeyecek.
+     */
+
+    /*Bunu öz sözlərinlə izah etməyə hazır ol: niyə belə olur, bu nə vaxt problemdir,
+    nə vaxt yox? Əlavə olaraq List.copyOf(...) və Collections.unmodifiableList(...) metodlarını araşdır.
+     Onlar bu problemi həll edirmi?*/
+
+    /*List.copyOf() ve Collections.unmodifiableList() ikiside dostumun elindeki siyahi
+    * vasitesi ile unvan silmesini ve elave etmesini bloklayir. Dostum amma  yene gedib evi boyaya biler
+    * List.copyOf() dostuma defterin hemin an chekilmish sheklini verirem, sonra oz defterini yeni unvan
+    * yazsan, o unvan shekilde gorunmeyecek
+    * Collections.unmodifiableList() - dostum menim defterime baxa bilir. Men deftere yeni unvan yazsam
+    * dostumda gorecek. Amma dostum unvana nese yaza bilmir.*/
+
+    /*Bunun bizim code da dushunsek bele deye bilerik ki,
+    * Collections.unmodifiableList(tickets) qaytarsaq, chagiran teref list e add, remove, ve ya
+    * clear ede bilmir. Amma servis sonradan ticket elave etse, hemin ticket evvel qaytarilan listde gorunur
+    *
+    *
+    * List.copyOf(tickets) chagirsaq, chagiran teref yene listi deyishe bilmir.
+    * Servis sonradan ticket elave etse ve ya silse, evvel qaytarilan listdeki elementler oldugu
+    * kimi qalir.
+    *
+    *
+    * Her ikisi list e kenardan element elave etmeyin ve silmeyin qarshini alir
+    * amma ichindeki obyektleri eynidir. Ticketde setStatus() varsa, onu chagirib
+    * servisdeki hemin ticketin statusunu deyishdirmek olar.*/
+
 
     public Ticket getTicketById(Long id){
 
