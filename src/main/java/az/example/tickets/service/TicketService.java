@@ -129,13 +129,17 @@ public class TicketService {
     *
     *
     * List.copyOf(tickets) chagirsaq, chagiran teref yene listi deyishe bilmir.
-    * Servis sonradan ticket elave etse ve ya silse, evvel qaytarilan listdeki elementler oldugu
+    * Servis sonradan Map e ticket elave etse ve ya silse, evvel qaytarilan listdeki elementler oldugu
     * kimi qalir.
     *
     *
     * Her ikisi list e kenardan element elave etmeyin ve silmeyin qarshini alir
     * amma ichindeki obyektleri eynidir. Ticketde setStatus() varsa, onu chagirib
     * servisdeki hemin ticketin statusunu deyishdirmek olar.*/
+
+    /*Esas problem odurki, bir siyahini sadece oxumaq uchun vermishikse,
+    * chagiran teref Ticketin statsunu da deyishe ibler. Her iki terefin
+    * eyni ticketi deyishmesine qesden icaze vermishikse bu problem deil*/
 
 
     public Ticket getTicketById(Long id){
