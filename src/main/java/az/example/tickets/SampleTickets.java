@@ -41,7 +41,7 @@ public class SampleTickets {
                     1003L,
                     "Printer Problemi",
                     "Printer çap etmir",
-                    TicketPriority.HIGH
+                    TicketPriority.LOW
             );
 
             ticketService.changeTicketStatus(
@@ -53,7 +53,7 @@ public class SampleTickets {
                     1004L,
                     "Server Problemi",
                     "Server işləmir",
-                    TicketPriority.HIGH
+                    TicketPriority.MEDIUM
             );
 
             ticketService.changeTicketStatus(
@@ -76,7 +76,7 @@ public class SampleTickets {
                     1006L,
                     "Şəbəkə Problemi",
                     "Şəbəkə bağlantısı yoxdur",
-                    TicketPriority.HIGH
+                    TicketPriority.LOW
             );
             ticketService.changeTicketStatus(
                     1006L,
