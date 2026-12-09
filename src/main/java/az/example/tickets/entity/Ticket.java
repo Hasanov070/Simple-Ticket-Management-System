@@ -154,12 +154,15 @@ public final class Ticket {
         public TicketPriority getPriority() { return ticketPriority; } // Ticketin prioritetini qaytarir
         public LocalDateTime getCreatedAt() { return createdAt; }   // Ticketin hansi saatda ve tarixde yarandigini qaytarir
 
-        /* Sual yarana bilerki biz neye gore return istifade edirik, bunun yerine sout da yaza bilerdik ki bize value ni versin.
-        * Amma bele bir mesele varki biz biletin IDsi ile yoxlanishlar edeceyik ona gore return qaytarmalidi ki biz hemin value ile test ede bilek*/
+    /* Sual yarana bilerki, niye getId() ichinde return istifade edirik?
+     * return ID-ni metodu chagiran koda qaytarir. Meselen, hemin ID-ni
+     * deyishende saxlaya ve testde yoxlaya bilirik.
+     * System.out.println() ise ID-ni sadece ekrana chap edir.*/
 
 
 
-// Burda esas meqsedimiz String librarysinden istifade etdiyimiz valuelari bize oxuna bileceyimiz shekilde geri qaytarmasini istyeirik.
+    // toString() Object class-indan gelen metoddur. Biz burda override edirik ki,
+    // Ticket-in melumatlarini oxuna bilen String kimi geri qaytaraq.
     @Override
                 public String toString(){
             return "Ticket{id = " + id

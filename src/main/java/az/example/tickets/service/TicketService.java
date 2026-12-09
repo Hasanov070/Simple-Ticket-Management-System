@@ -18,21 +18,26 @@ public class TicketService {
     * getHighPriorityTickets() - > HIGH prioritetli ticketleri tapir ve gosterir
     * changeTicketStatus() - > Ticketin statusunu deyishir
     * deleteTicket() - > Ticketi silir
-    *
+    * getTicketById() - > ID uzre Ticket axtarir
+    * getTicketByStatus() - > Statusa gore filter tetbiq edir
+    * getTicketsByPriority() - > Verdiyimiz priority-e gore ticketleri qaytarir
     *
     * Burdan gormush olariq ki, bize emeliyatlar uchun ne tezlik onemlidi. Bu sebebden anlayiriqki
     * HashMap O(1) vaxt teleb edir ortalama amma Digerleri O(n) daha yavash. Elave olaraq bizde
     * biz geleceye yonumlu bir applikasiya yaziriqsa bizde TicketService mumkun qeder istediyimiz soruglara tez bir shekilde cavab vermeyi vacibdir
-    * Bu sebebden HashMap da sira uygunlugu olmadigindan LinkedHashMap istifade elemek daha uygun olarki gelecek de funksiyanliglara meselen istifadechi
-    * terefinden yaranmish son iki bilet uzre emeliyyatlari tapmaq ve uzerinde ishlemek uchun daha elverishli olacaqdir. Bu hissede men ozumde try ederek
-    * oyreneceyem*/
+    * HashMap ve LinkedHashMap-de get ve put ortalama O(1) vaxt aparir.
+    * Biz LinkedHashMap sechmishik ki, ticketler hansi sirayla elave olunubsa,
+    * hemin sira qalsin.*/
 
 
-    private final Map<Long, Ticket> tickets = new LinkedHashMap<>(); // private final adinini vermekde esas sebebimiz odurki, IDler deyishilmesin
+    private final Map<Long, Ticket> tickets = new LinkedHashMap<>();  // private oldugu uchun diger classlar bu field-e birbasha chata bilmir
     // diger classlar terefinden mudaxile olunmasin
+    // final oldugu uchun tickets-e sonradan bashqa Map vere bilmirik
+    // Amma hemin Map-e put() ile bilet elave ede ve remove() ile bilet sile bilirik
+    // Ticket-deki id de final-dir. Long-un oz deyeri de deyishmir, ona gore biletin ID-si sabit qalir
 
-// Biz yeni ticket yaradanda esas meqsedimiz yaranan ticketin idsinin sistemde olub olmadigini yoxlamaqdirki,
-    // bu sebebden customer exception vermishik ki, bunu anlaya bilsin.
+    // Yeni ticket yaradanda evvelce bu ID-nin sistemde olub olmadigini yoxlayiriq
+    // ID varsa DuplicateTicketException atiriq. Bu bizim yazdigimiz custom exception-dir
     public Ticket createTicket(
             Long id,
             String title,
@@ -51,8 +56,7 @@ public class TicketService {
              title,
              description,
              ticketPriority);
-// Ashagida qeyd olunan map.put(key, value) hansiki biz id ve ticketin valuesin birlikde qeyd edirikki ticketle
-        //bagli olan ishleri rahat gore bilek LinkedHashMap da istifade olunan bir tooldu.
+        // put() Map-in metodudur. Burda ID-ni key, Ticket obyektini ise value kimi saxlayiriq
      tickets.put(id, ticket);
 
      // Return ticketin sebebi odurki bu yaratdigimiz funksiya sonda bize bir bilet qaytarmalidi ve biz bileti
@@ -63,25 +67,28 @@ public class TicketService {
         * Main.java faylinda istifade ede bilek ona gore return etmeliyik.*/
 
         /*Elave bir sual da yarana bilerki eger biz return ticket yazmasaydiq ne olardi?
-        * Hemin momement bize error qaytayacaqdi. Chunki metodun evvelinde ticket yazmishiq sonra hechne yazmamishiq
-        * Java bizden sonda nese gozleyir gondermekle bagli. Elave de demek olarki gozlmemesi uchun void yaza bilerik.
-        * Dogrudu elemek olar. Ama ele oldugu halda void bize obyektin ozun qaytarmir. Buda bizim ishimizi uzadir.*/
+         * createTicket() metodunun return tipi Ticket-dir. return setrini silsek,
+         * compiler missing return statement xetasi verecek.
+         * void yazsaq ticket-i Map-de saxlaya bilerik, amma chagiran kod
+         * yaranan Ticket obyektini geri almayacaq.*/
 
 
      return ticket;
     }
-// GetAllTickets funksiyasi.Oyrenildiyi qeder biz goruruk ki, elimizde 3 cur listing funksiyasi var
+// GetAllTickets funksiyasi.
 /*
- * Biz ticketlerimizi LinkedHashMap ichinde saxlayiriq. Bunun sebeblerinden
- * biri odur ki, ticketler hansi sirayla elave olunubsa, hemin sira qalir.
  * ArrayList ve LinkedList List-in novleridir. HashSet ise Set-in novudur.
+ * HashSet tekrar element saxlamir ve iteration sirasina zemanet vermir.
  *
- * Burada tickets.values() bize ticketleri hemin sirayla verir.
- * Biz de onlari yeni ArrayList-e yigib geri qaytaririq.
+ * Sirani bizim LinkedHashMap saxlayir. tickets.values() ticketleri hemin sirayla
+ * verir. ArrayList de LinkedList de bu sirani kocure bilerdi.
+ * Biz ArrayList sechirik chunki bize siyahini oxumaq ve lazim olanda
+ * index ile ticket goturmek rahatdir. ArrayList-de get(i) O(1)-dir.
  *
- * LinkedList-in evveline ve sonuna element elave etmek O(1)-dir.
- * Amma ortaya index ile elave etmek istesek, evvelce hemin yere
- * chatmaliyiq. Bu da en pis halda O(n) vaxt aparir.
+ * LinkedList-in evveline ve sonuna elave etmek O(1)-dir.
+ * Elave edeceyimiz yer artiq melumdursa, linkleri deyishmek de O(1)-dir.
+ * Amma ortaya index ile elave edende evvelce hemin yere chatmaq lazimdir.
+ * Ona gore emeliyyat en pis halda O(n) vaxt aparir.
  */
     public List<Ticket> getAllTickets(){
         return new ArrayList<>(tickets.values());
@@ -194,8 +201,8 @@ public class TicketService {
     }
 
 
-    // getHighPriorityTickets
-    //Eyni qayda burada shamil edirlir enhanced for loopla duzelde bildik
+    // getTicketsByPriority funksiyasi
+    // Eyni qayda burda da ishleyir, for-each ile her ticketin priority-sini yoxlayiriq
     public List<Ticket> getTicketsByPriority(TicketPriority ticketPriority) {
 
         if (ticketPriority == null) {
@@ -224,9 +231,11 @@ public class TicketService {
        ticket.changeTicketStatus(newticketStatus);
 
     }
-// Evvelki methoddan oyrenidyimiz kimi eyni mentiqle istifade edeceyik, changeStatus eledikde void istifade etmishdik
-    // bize geri nese qaytarmagin istemirdik. Burda da biz sadece delete ediirik ticketi geri value qaytarmamaldi.
 
+
+    // Burda movcud ticketin bashligini, achiqlamasini ve priority-sini deyishirik
+    // Metod void-dur, chagiran koda geri bir deyer qaytarmir
+    // bize geri nese qaytarmagin istemirdik. Burda da biz sadece delete ediirik ticketi geri value qaytarmamaldi.
     public void updateTicket(
             Long id,
             String newTitle,
