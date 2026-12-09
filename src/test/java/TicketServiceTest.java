@@ -213,6 +213,45 @@ public class TicketServiceTest {
     }
 
 
+    @Test
+    void getTicketByPriorityTest(){
+        TicketService ticketService = new TicketService();
+            ticketService.createTicket(
+                    1001L,
+                    "Internet Problem",
+                    "Router problem",
+                    TicketPriority.HIGH
+            );
+
+            ticketService.createTicket(
+                    1002L,
+                    "Computer Problem",
+                    "Computer is slow",
+                    TicketPriority.LOW
+            );
+
+            ticketService.createTicket(
+                    1003L,
+                    "Printer Problem",
+                    "Printer is not working",
+                    TicketPriority.HIGH
+            );
+
+        List<Ticket> tickets =
+                ticketService.getTicketsByPriority(TicketPriority.HIGH);
+
+        assertEquals(2, tickets.size());
+
+        assertEquals(   1001L, tickets.get(0).getId());
+        assertEquals(1003L, tickets.get(1).getId());
+
+        assertEquals(TicketPriority.HIGH, tickets.get(0).getPriority());
+        assertEquals(TicketPriority.HIGH, tickets.get(1).getPriority());
+
+
+    }
+
+
 
 
 }
