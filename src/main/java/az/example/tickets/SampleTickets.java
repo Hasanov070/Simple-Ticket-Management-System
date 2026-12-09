@@ -33,10 +33,9 @@ public class SampleTickets {
 
             );
 
-            ticketService.changeTicketStatus(
-                    1002L,
-                    TicketStatus.CLOSED
-            );
+            ticketService.changeTicketStatus(1002L, TicketStatus.IN_PROGRESS);
+            ticketService.changeTicketStatus(1002L,TicketStatus.CLOSED);
+
 
             ticketService.createTicket(
                     1003L,

@@ -50,7 +50,6 @@ public class TicketService {
              id,
              title,
              description,
-             TicketStatus.OPEN,
              ticketPriority);
 // Ashagida qeyd olunan map.put(key, value) hansiki biz id ve ticketin valuesin birlikde qeyd edirikki ticketle
         //bagli olan ishleri rahat gore bilek LinkedHashMap da istifade olunan bir tooldu.

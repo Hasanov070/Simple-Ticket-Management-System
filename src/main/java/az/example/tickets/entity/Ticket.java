@@ -26,7 +26,7 @@ public final class Ticket {
     // Constructor, men burda bele bir yanlishiq eledim ki constructor ichine bir method yazmishdim. Bunu etmek olmaz
     // Biz oyrenmishdikki constructor yeni obyekt yaradilarken onun ilkin melumatlarini teyin edir.
 
-    public Ticket(Long id, String title, String description, TicketStatus ticketStatus, TicketPriority ticketPriority){
+    public Ticket(Long id, String title, String description, TicketPriority ticketPriority){
 
         // 1. VALIDATION
 
@@ -57,12 +57,7 @@ public final class Ticket {
 
         // 3. İlkin statusu müəyyən edirik
 
-        if (ticketStatus != null) {
-            this.ticketStatus = ticketStatus;
-        } else {
-            this.ticketStatus = TicketStatus.OPEN;
-        }
-
+        this.ticketStatus = TicketStatus.OPEN;
 
         this.createdAt = LocalDateTime.now();
 
@@ -144,8 +139,8 @@ public final class Ticket {
                 throw  new IllegalArgumentException("Priority boş ola bilməz!");
             }
 
-            this.title = newTitle;
-            this.description = newDescription;
+            this.title = newTitle.trim();
+            this.description = newDescription == null ? "" : newDescription;
             this.ticketPriority = newTicketPriority;
         }
     }

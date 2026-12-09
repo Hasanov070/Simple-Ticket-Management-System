@@ -153,7 +153,13 @@ public class TicketMenu {
 
 
         TicketStatus newStatus = readStatus();
-        ticketService.changeTicketStatus(id, newStatus);
+        try {
+            ticketService.changeTicketStatus(id, newStatus);
+        } catch (IllegalStateException e) {
+            System.out.println("Xəta: " + e.getMessage());
+            return;
+        }
+
         System.out.println("Biletin statusu dəyişdirildi: " + ticketService.getTicketById(id));
 
     }
@@ -256,8 +262,13 @@ public class TicketMenu {
             System.out.print(message);
             String input = scanner.nextLine().trim();
             try {
-                return Long.parseLong(input); // String formatinda yazilmish ededi long tipine chevirmekdir.
+                long id = Long.parseLong(input); // String formatinda yazilmish ededi long tipine chevirmekdir.
 
+                if (id <= 0){
+                    System.out.println("Biletin İdentifikasiya müsbət olmalıdır!");
+                    continue;
+                }
+                return id;
             } catch (
                     NumberFormatException error) { // adindan da belli oldugu kimi yanliz eded formatina chevrilmesi uchun xetadi
                 System.out.println("Zəhmət olmasa yalnız rəqəm daxil edin!");
