@@ -57,7 +57,12 @@ public class TicketServiceTest {
                 "Router problem",
                 TicketPriority.HIGH
         );
-
+// Openden INPROGRESSe
+        ticketService.changeTicketStatus(
+                1001L,
+                TicketStatus.IN_PROGRESS
+        );
+// INPROGRESSden Close e ye
         ticketService.changeTicketStatus(
                 1001L,
                 TicketStatus.CLOSED
@@ -187,7 +192,7 @@ public class TicketServiceTest {
 
         ticketService.changeTicketStatus(
                 1002L,
-                TicketStatus.CLOSED
+                TicketStatus.IN_PROGRESS
         );
 /*Burada bizim esas meqsedimiz changeByTicket statusunu bir basha method kimi chagirib ne etdiyini test elemekdi.
 * Burdada ona gore biz bir basha methodda cavab ne gelirse bizde (result) gelir onu istifade edirik. Bizim yaratdigimiz
