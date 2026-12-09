@@ -251,6 +251,188 @@ public class TicketServiceTest {
 
     }
 
+    @Test
+    void createTicketWithInvalidIdTest(){
+
+        TicketService ticketService = new TicketService();
+
+        /*Burada yoxlamaq isteyirik ki, ID null, 0 ve ya menfi olanda
+         * ticket yaranmasin. Her defe sadece ID-ni deyishirik ki,
+         * xetanin ID yoxlamasindan geldiyini bilek.*/
+
+        assertThrows(
+                IllegalArgumentException.class, () -> ticketService.createTicket(
+                        null,
+                        "Internet Problem",
+                        "Router problem",
+                        TicketPriority.HIGH
+                )
+        );
+
+        assertThrows(
+                IllegalArgumentException.class, () -> ticketService.createTicket(
+                        0L,
+                        "Internet Problem",
+                        "Router problem",
+                        TicketPriority.HIGH
+                )
+        );
+
+        assertThrows(
+                IllegalArgumentException.class, () -> ticketService.createTicket(
+                        -5L,
+                        "Internet Problem",
+                        "Router problem",
+                        TicketPriority.HIGH
+                )
+        );
+    }
+
+
+    @Test
+    void createTicketWithBlankTitleOrNullPriorityTest(){
+
+        TicketService ticketService = new TicketService();
+
+        /*Birinci yoxlamada bashliq olaraq sadece space veririk.
+         * Ikinci yoxlamada bashliq duzgundur, amma priority null-dur.
+         * Her iki halda IllegalArgumentException gozleyirik.*/
+
+        assertThrows(
+                IllegalArgumentException.class, () -> ticketService.createTicket(
+                        1001L,
+                        "   ",
+                        "Router problem",
+                        TicketPriority.HIGH
+                )
+        );
+
+        assertThrows(
+                IllegalArgumentException.class, () -> ticketService.createTicket(
+                        1001L,
+                        "Internet Problem",
+                        "Router problem",
+                        null
+                )
+        );
+    }
+
+
+    @Test
+    void changeTicketStatusWithInvalidTransitionTest(){
+
+        TicketService ticketService = new TicketService();
+
+        Ticket ticket = ticketService.createTicket(
+                1001L,
+                "Wi-Fi Problem",
+                "Router problem",
+                TicketPriority.HIGH
+        );
+
+        /*Ticket yeni yarananda OPEN olur. Biz birbasha CLOSED etmek
+         * isteyirik, amma qaydaya gore evvel IN_PROGRESS olmalidir.*/
+
+        assertThrows(
+                IllegalStateException.class, () -> ticketService.changeTicketStatus(
+                        1001L,
+                        TicketStatus.CLOSED
+                )
+        );
+
+        assertEquals(TicketStatus.OPEN, ticket.getStatus());
+
+        /*Ticket hele de OPEN-dir. Indi eyni statusu tekrar vermeyi
+         * yoxlayiriq. Xeta gelenden sonra status yenede OPEN qalmalidir.*/
+
+        assertThrows(
+                IllegalStateException.class, () -> ticketService.changeTicketStatus(
+                        1001L,
+                        TicketStatus.OPEN
+                )
+        );
+
+        assertEquals(TicketStatus.OPEN, ticket.getStatus());
+    }
+
+
+    @Test
+    void reopenTicketTest(){
+
+        TicketService ticketService = new TicketService();
+
+        Ticket ticket = ticketService.createTicket(
+                1001L,
+                "Wi-Fi Problem",
+                "Router problem",
+                TicketPriority.HIGH
+        );
+
+        // Evvel OPEN-den IN_PROGRESS-e kechirik
+        ticketService.changeTicketStatus(
+                1001L,
+                TicketStatus.IN_PROGRESS
+        );
+
+        // Sonra ticket-i baglayiriq
+        ticketService.changeTicketStatus(
+                1001L,
+                TicketStatus.CLOSED
+        );
+
+        /*Burda yoxlamaq isteyirik ki, bagli ticket-i yeniden
+         * achanda statusu OPEN olacaqmi.*/
+
+        ticketService.changeTicketStatus(
+                1001L,
+                TicketStatus.OPEN
+        );
+
+        assertEquals(TicketStatus.OPEN, ticket.getStatus());
+    }
+
+
+    @Test
+    void getAllTicketsInsertionOrderTest(){
+
+        TicketService ticketService = new TicketService();
+
+        /*ID-leri qesden 1003, 1001, 1002 sirasi ile veririk ki,
+         * getAllTickets() ticketleri ID-ye gore deyil, elave etdiyimiz
+         * siraya gore qaytardigini yoxlaya bilek.*/
+
+        ticketService.createTicket(
+                1003L,
+                "Internet Problem",
+                "Router problem",
+                TicketPriority.HIGH
+        );
+
+        ticketService.createTicket(
+                1001L,
+                "Computer Problem",
+                "Computer is slow",
+                TicketPriority.LOW
+        );
+
+        ticketService.createTicket(
+                1002L,
+                "Printer Problem",
+                "Printer is not working",
+                TicketPriority.HIGH
+        );
+
+        List<Ticket> tickets = ticketService.getAllTickets();
+
+        assertEquals(3, tickets.size());
+
+        assertEquals(1003L, tickets.get(0).getId());
+        assertEquals(1001L, tickets.get(1).getId());
+        assertEquals(1002L, tickets.get(2).getId());
+    }
+
+
+
 
 
 

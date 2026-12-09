@@ -21,13 +21,7 @@ public class TicketService {
     * getTicketById() - > ID uzre Ticket axtarir
     * getTicketByStatus() - > Statusa gore filter tetbiq edir
     * getTicketsByPriority() - > Verdiyimiz priority-e gore ticketleri qaytarir
-    *
-    * Burdan gormush olariq ki, bize emeliyatlar uchun ne tezlik onemlidi. Bu sebebden anlayiriqki
-    * HashMap O(1) vaxt teleb edir ortalama amma Digerleri O(n) daha yavash. Elave olaraq bizde
-    * biz geleceye yonumlu bir applikasiya yaziriqsa bizde TicketService mumkun qeder istediyimiz soruglara tez bir shekilde cavab vermeyi vacibdir
-    * HashMap ve LinkedHashMap-de get ve put ortalama O(1) vaxt aparir.
-    * Biz LinkedHashMap sechmishik ki, ticketler hansi sirayla elave olunubsa,
-    * hemin sira qalsin.*/
+    */
 
 
     private final Map<Long, Ticket> tickets = new LinkedHashMap<>();  // private oldugu uchun diger classlar bu field-e birbasha chata bilmir
