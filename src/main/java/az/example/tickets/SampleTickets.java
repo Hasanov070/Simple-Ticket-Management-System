@@ -20,10 +20,6 @@ public class SampleTickets {
 
             );
 
-            ticketService.changeTicketStatus(
-                    1001L,
-                    TicketStatus.IN_PROGRESS
-            );
 
             ticketService.createTicket(
                     1002L,
@@ -44,10 +40,6 @@ public class SampleTickets {
                     TicketPriority.LOW
             );
 
-            ticketService.changeTicketStatus(
-                    1003L,
-                    TicketStatus.IN_PROGRESS
-            );
 
             ticketService.createTicket(
                     1004L,
