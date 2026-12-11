@@ -44,7 +44,7 @@ public class TicketMenu {
             try {
                 /*Istifadechinin sechimlerini oxuyur, trim ise istifadechinin yazanda yazdigi melumatin yanindaki
                  * boshluqlari silir. meselen (   1) yazirsa "1" kimi oxunur.*/
-                String choice = scanner.nextLine().trim();
+                String choice = readTrimmedLine();
 
                 // Hansi secim edilibse, uygun methodu cagiririq
                 switch (choice) {
@@ -110,10 +110,10 @@ public class TicketMenu {
         Long id = readLong("İdentifikasiya nömrəsi: ");
 
         System.out.print("Başlıq: ");
-        String title = scanner.nextLine().trim();
+        String title = readTrimmedLine();
 
         System.out.print("Açıqlama: ");
-        String description = scanner.nextLine().trim();
+        String description = readTrimmedLine();
 
         TicketPriority priority = readPriority();
 
@@ -179,7 +179,7 @@ public class TicketMenu {
         System.out.println("2. Ən sonuncu yaradılan");
 
 
-        String choice = scanner.nextLine();
+        String choice = readTrimmedLine();
 
         List<Ticket> list = ticketService.getTicketsSortedByCreatedAt();
 
@@ -213,10 +213,10 @@ public class TicketMenu {
         System.out.println("Hazırki bilet: " + ticket);
 
         System.out.print("Yeni başlıq ");
-        String newTitle = scanner.nextLine().trim();
+        String newTitle = readTrimmedLine();
 
         System.out.print("Yeni açıqlama ");
-        String newDescription = scanner.nextLine().trim();
+        String newDescription = readTrimmedLine();
 
         TicketPriority newTicketPriority = readPriority();
 
@@ -260,7 +260,7 @@ public class TicketMenu {
         // bu sebebden istifadechiden duzgun reqem alana kimi etmeliyik
         while (true) {
             System.out.print(message);
-            String input = scanner.nextLine().trim();
+            String input = readTrimmedLine();
             try {
                 long id = Long.parseLong(input); // String formatinda yazilmish ededi long tipine chevirmekdir.
 
@@ -276,6 +276,10 @@ public class TicketMenu {
         }
     }
 
+    private String readTrimmedLine(){
+        return scanner.nextLine().trim();
+    }
+
 
     private TicketStatus readStatus() {
 
@@ -285,7 +289,7 @@ public class TicketMenu {
             System.out.println("2. IN_PROGRESS");
             System.out.println("3. CLOSED");
 
-            String statusChoice = scanner.nextLine();
+            String statusChoice = readTrimmedLine();
 
             if (statusChoice.equals("1")) {
                 return TicketStatus.OPEN;
@@ -307,7 +311,7 @@ public class TicketMenu {
             System.out.println("2. MEDIUM");
             System.out.println("3. HIGH");
 
-            String priorityChoice = scanner.nextLine();
+            String priorityChoice = readTrimmedLine();
 
             if (priorityChoice.equals("1")) {
                 return TicketPriority.LOW;
