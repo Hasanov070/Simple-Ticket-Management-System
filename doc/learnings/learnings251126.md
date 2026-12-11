@@ -45,7 +45,7 @@ Metodun imzası dəyişdikdə onu çağıran `TicketMenu`, `SampleTickets` və `
 ### Maven və build
 
 
-Maven layihənin dependency-lərini və build prosesini idarə edir. `pom.xml` faylında Java versiyası və JUnit, Gson kimi dependency-lər göstərilir.
+Maven layihənin dependency-lərini və build prosesini idarə edir. `../../pom.xml` faylında Java versiyası və JUnit, Gson kimi dependency-lər göstərilir.
 
 
 
