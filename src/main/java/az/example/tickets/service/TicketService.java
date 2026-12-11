@@ -17,9 +17,6 @@ public class TicketService {
     /*Biz Overall lahiyeye baxsaq gorerik ki, bizden istenilen funksiyalar uchun ID onemlidi
     * createTicket() - > yeni ticket yaradir
     * getAllTickets() - > butun ticketleri bize gosterir geri qaytarir
-    * getTicketByID() - > ID uzre Ticket axtarir
-    * getTicketsByStatus() - > Status gore filter tetbiq edir
-    * getHighPriorityTickets() - > HIGH prioritetli ticketleri tapir ve gosterir
     * changeTicketStatus() - > Ticketin statusunu deyishir
     * deleteTicket() - > Ticketi silir
     * getTicketById() - > ID uzre Ticket axtarir
@@ -91,60 +88,7 @@ public class TicketService {
     public List<Ticket> getAllTickets(){
         return new ArrayList<>(tickets.values());
     }
-    /*
-     * Bu hisse yeni ArrayList yaradir ve movcud Ticket referanslarini
-     * ora kochurur. Siyahidaki referanslarla Map-deki referanslar eyni
-     * Ticket obyektlerini gosterir. Buna shallow copy deyirik.
-     *
-     * Siyahida clear() elesek, Map-den bilet silinmir. Amma siyahidaki
-     * biletin statusunu deyishsek, bu deyishiklik Map-de de gorunur.
-     *
-     * Bunu men asan dilde bele izah ederdim. Dushunun ki, bizim evlerimiz
-     * var ve bu evlerin adresleri defterde yazilib. Biz o defterin
-     * kopyasini hazirlayib dostumuza veririk. Dostum oz defterinden bir
-     * adresi silse ve yaxud yeni adres elave etse, menim defterimde
-     * hech ne deyishmez.
-     *
-     * Amma dostum gedib birinci evi boyasa, men de o eve gedende yeni
-     * rengi gorecem. Evin adresi eyni qalir, deyishen evin rengidir.
-     * Shallow copy-de de bele olur. Referanslar eyni bileti gosterir
-     * ve biletin statusunu deyishende her iki teref bunu gorur.
-     *
-     * Deep copy-de ise dushunun ki, menim hem Bakida, hem de Sumqayitda
-     * eyni gorunushlu iki ayri evim var. Dostum Sumqayitdaki evi sokub
-     * yerine magaza tikse, Bakidaki ev oldugu kimi qalacaq. Kodda da
-     * her bilet uchun ayri Ticket obyekti yaratsaq, kopyadaki biletin
-     * statusunu deyishmek orijinal bilete tesir etmeyecek.
-     */
 
-    /*Bunu öz sözlərinlə izah etməyə hazır ol: niyə belə olur, bu nə vaxt problemdir,
-    nə vaxt yox? Əlavə olaraq List.copyOf(...) və Collections.unmodifiableList(...) metodlarını araşdır.
-     Onlar bu problemi həll edirmi?*/
-
-    /*List.copyOf() ve Collections.unmodifiableList() ikiside dostumun elindeki siyahi
-    * vasitesi ile unvan silmesini ve elave etmesini bloklayir. Dostum amma  yene gedib evi boyaya biler
-    * List.copyOf() dostuma defterin hemin an chekilmish sheklini verirem, sonra oz defterini yeni unvan
-    * yazsan, o unvan shekilde gorunmeyecek
-    * Collections.unmodifiableList() - dostum menim defterime baxa bilir. Men deftere yeni unvan yazsam
-    * dostumda gorecek. Amma dostum unvana nese yaza bilmir.*/
-
-    /*Bunun bizim code da dushunsek bele deye bilerik ki,
-    * Collections.unmodifiableList(tickets) qaytarsaq, chagiran teref list e add, remove, ve ya
-    * clear ede bilmir. Amma servis sonradan ticket elave etse, hemin ticket evvel qaytarilan listde gorunur
-    *
-    *
-    * List.copyOf(tickets) chagirsaq, chagiran teref yene listi deyishe bilmir.
-    * Servis sonradan Map e ticket elave etse ve ya silse, evvel qaytarilan listdeki elementler oldugu
-    * kimi qalir.
-    *
-    *
-    * Her ikisi list e kenardan element elave etmeyin ve silmeyin qarshini alir
-    * amma ichindeki obyektleri eynidir. Ticketde setStatus() varsa, onu chagirib
-    * servisdeki hemin ticketin statusunu deyishdirmek olar.*/
-
-    /*Esas problem odurki, bir siyahini sadece oxumaq uchun vermishikse,
-    * chagiran teref Ticketin statsunu da deyishe ibler. Her iki terefin
-    * eyni ticketi deyishmesine qesden icaze vermishikse bu problem deil*/
 
 
     public Ticket getTicketById(Long id){
@@ -219,10 +163,7 @@ public class TicketService {
         return result;
     }
 
-    /*Burada sual yarana bilerki diger methodlarda biz void istifade elemedik amma burda ishledirik
-    * sebeb nedir? Sebeb ondan ibaretdirki void olmayanda biz valueni saxlaya bilirik. Indi burda saxlamaq
-    * lazim deil sadece statusun deyishirik. Buna gorede bize void lazimdir. Biz voidsiz de yaza bilerdik uygundurda
-    * sadece geriye bize nese qaytarmali idi business logicde bizden ele bir shey teleb olunmadigindan biz bele edirik.*/
+    // Metod ticketin statusunu deyishir ve chagiran koda deyer qaytarmir.
     public void changeTicketStatus(Long id, TicketStatus newticketStatus){
 
         Ticket ticket = getTicketById(id);
@@ -231,9 +172,7 @@ public class TicketService {
     }
 
 
-    // Burda movcud ticketin bashligini, achiqlamasini ve priority-sini deyishirik
-    // Metod void-dur, chagiran koda geri bir deyer qaytarmir
-    // bize geri nese qaytarmagin istemirdik. Burda da biz sadece delete ediirik ticketi geri value qaytarmamaldi.
+    // Burda ticketin bashligini, description-unu ve priority-sini yenileyirik.
     public void updateTicket(
             Long id,
             String newTitle,
