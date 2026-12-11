@@ -260,14 +260,21 @@ public class TicketService {
     }
 
 
-    /*Biz TicketServicesinde ki, classda biletleri map icherisinde saxlamishiq ona gorede, mapin ozunu bir basha
-    * list.sort() ile siralaya bilmirik. Ona gore ticket values ile butun ticklerin obyektlerini goturub array liste qoyuruq
-    * Indi biz bunu siralamaq istesek bele bizim ticketin fieldleri var biz onu demeliyik axi neye gore siralasin
-    * Burda da bizim komeyimize comparator chatir. Onun komeyi ile en tez yaradilan ticketden en sonuncu tickete kimi list edir
-    * Burada sorting bir nov bubble sorting kim ishleyir. Iki ticket goturur ve onlari vaxtlarina esasen boyuk ve yaxud kichik
-    * sheklinde muqayise edir.
-    *
-    */
+/*Biz TicketService classin da biletleri LinkedHashMap ichersinde saxlayiriq. Burda
+* key ticketin IDsi value ise Ticketin obyektidir. Sual yarana bilerki, niye siralamaq uchun
+* evvelce yeni ArrayList yaradiriq. Chunki sort() listin metodudur. Ona gore evvel
+* tickets.values() ile Map-deki Ticket obyektlerini goturub yeni ArrayList e yigiriq.
+*
+*
+* Indi elimizde siyahi var, amma Javaya demeliyik ki, ticketleri neye gore siralasin.
+* Meselen istesek IDye gore siralaya bilerik amma bizim mbu metodda esas meqsedimiz zamana yeni
+* yaranma tarixine gore siralamaqdi.
+*
+*
+* Burda onceden sadece oxhsaqliq kimi demek istemishdim, amma iki ticketin muqayise olunmasi
+* oz ozune bubble sort kimi demek deil. Bilirik ki bubble sort da qonshu elementler muqayise
+* olunur ve lazim olanda yerleri deyihsdirilir. Bizim kodda muqayise qaydasini Comparator a
+* veririk siralama emeliyyatlani ise list.sort() yerine yetirir.*/
 
     public List<Ticket> getTicketsSortedByCreatedAt() {
 
