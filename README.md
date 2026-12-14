@@ -65,5 +65,5 @@ The 13 tests cover creation, updates, deletion, status and priority filters, mis
 
 - [Java learning notes](src/main/java/az/example/tickets/learnings/LEARNINGS.md)
 - [Spring learning notes](src/main/java/az/example/tickets/SpringLearnings.md)
-- [Application flow diagram](src/main/java/az/example/tickets/diagrams/flow.svg)
-- [UML class diagram](src/main/java/az/example/tickets/diagrams/uml.svg)
+- [Application flow diagram](doc/diagrams/flow.svg)
+- [UML class diagram](doc/diagrams/uml.svg)

@@ -16,7 +16,7 @@ public final class Ticket {
 
     private String description; // Bilet haqqda melumat
 
-    private TicketStatus ticketStatus; // Biletin Statusu
+    private TicketStatus status; // Biletin Statusu
 
     private TicketPriority ticketPriority; //Biletin vacibliyi
 
@@ -57,7 +57,7 @@ public final class Ticket {
 
         // 3. İlkin statusu müəyyən edirik
 
-        this.ticketStatus = TicketStatus.OPEN;
+        this.status = TicketStatus.OPEN;
 
         this.createdAt = LocalDateTime.now();
 
@@ -75,24 +75,24 @@ public final class Ticket {
         }
 
         //OPEN den IN_PROGRESS e
-       if(this.ticketStatus == TicketStatus.OPEN && newStatus != TicketStatus.IN_PROGRESS){
+       if(this.status == TicketStatus.OPEN && newStatus != TicketStatus.IN_PROGRESS){
            throw new IllegalStateException(
                    "OPEN statusundan yalnız IN_PROGRESS statusuna keçmək olar!"
            );
        }
 
-       if (this.ticketStatus == TicketStatus.IN_PROGRESS && newStatus != TicketStatus.CLOSED){
+       if (this.status == TicketStatus.IN_PROGRESS && newStatus != TicketStatus.CLOSED){
            throw new IllegalStateException(
                    "IN_PROGRESS statusundan yalnız CLOSED statusuna keçmək olar!"
            );
        }
 
-       if(this.ticketStatus == TicketStatus.CLOSED && newStatus != TicketStatus.OPEN){
+       if(this.status == TicketStatus.CLOSED && newStatus != TicketStatus.OPEN){
            throw new IllegalStateException(
                    "CLOSED statusundan yalnız OPEN statusuna keçmək olar!"
            );
        }
-        this.ticketStatus = newStatus;
+        this.status = newStatus;
 
 
        /*
@@ -134,7 +134,7 @@ public final class Ticket {
             throw new IllegalArgumentException("Biletin başlığı boş ola bilməz!");
         }
 
-        {
+
             if(newTicketPriority == null){
                 throw  new IllegalArgumentException("Priority boş ola bilməz!");
             }
@@ -142,7 +142,7 @@ public final class Ticket {
             this.title = newTitle.trim();
             this.description = newDescription == null ? "" : newDescription;
             this.ticketPriority = newTicketPriority;
-        }
+
     }
 
 
@@ -150,7 +150,7 @@ public final class Ticket {
         public Long getId() { return id; } // Ticketin IDsin qaytarir
         public String getTitle() { return title; } // Ticketin adin qaytarir
         public String getDescription() { return description; } // Ticketin haqqda yazilmish melumatlari qaytarir
-        public TicketStatus getStatus() { return ticketStatus; } //Ticketin hazirki statusunu qaytarir
+        public TicketStatus getStatus() { return status; } //Ticketin hazirki statusunu qaytarir
         public TicketPriority getPriority() { return ticketPriority; } // Ticketin prioritetini qaytarir
         public LocalDateTime getCreatedAt() { return createdAt; }   // Ticketin hansi saatda ve tarixde yarandigini qaytarir
 
@@ -168,7 +168,7 @@ public final class Ticket {
             return "Ticket{id = " + id
                     + ", title = '" + title + '\''
                     + ", description = " + description
-                    + ", status = " + ticketStatus
+                    + ", status = " + status
                     + ", priority = " + ticketPriority
                     + ", createdAt = " + createdAt.format(
                                             DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
