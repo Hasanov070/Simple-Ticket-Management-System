@@ -104,7 +104,7 @@ public class TicketService {
     }
 
     // getTicketByStatus funksiyasi
-    public  List<Ticket> getTicketByStatus(TicketStatus ticketStatus){
+    public  List<Ticket> getTicketsByStatus(TicketStatus ticketStatus){
 
         /*
          * Evvel biz LinkedHashMap-de saxladigimiz butun ticketleri

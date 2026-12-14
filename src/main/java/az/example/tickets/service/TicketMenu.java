@@ -137,7 +137,7 @@ public class TicketMenu {
     // Statusa gore filterleyir
     private void filterByStatus() {
         TicketStatus ticketStatus = readStatus();
-        printTickets(ticketService.getTicketByStatus(ticketStatus));
+        printTickets(ticketService.getTicketsByStatus(ticketStatus));
     }
 
     // Prioritiye gore filterleyir

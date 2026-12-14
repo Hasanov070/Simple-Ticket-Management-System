@@ -26,7 +26,7 @@ public final class Ticket {
     // Constructor, men burda bele bir yanlishiq eledim ki constructor ichine bir method yazmishdim. Bunu etmek olmaz
     // Biz oyrenmishdikki constructor yeni obyekt yaradilarken onun ilkin melumatlarini teyin edir.
 
-    public Ticket(Long id, String title, String description, TicketPriority ticketPriority){
+    public Ticket(Long id, String title, String description, TicketPriority ticketPriority) {
 
         // 1. VALIDATION
 
@@ -52,7 +52,7 @@ public final class Ticket {
 
         this.id = id;
         this.title = title.trim();
-        this.description = description == null ? "" : description;
+        this.description = description == null ? "" : description.trim();
         this.ticketPriority = ticketPriority;
 
         // 3. İlkin statusu müəyyən edirik
@@ -61,13 +61,12 @@ public final class Ticket {
 
         this.createdAt = LocalDateTime.now();
 
-        }
+    }
 
 
-
-        // Yuxarida behs olunan hemin method, indi tam duzgun yerindedir.
+    // Yuxarida behs olunan hemin method, indi tam duzgun yerindedir.
     // Bu methodun esas ishi yaranmish ticketin statusunu deyishdirmekdir.
-   public void changeTicketStatus(TicketStatus newStatus) {
+    public void changeTicketStatus(TicketStatus newStatus) {
         if (newStatus == null) {
             throw new IllegalArgumentException(
                     "Biletin statusu boş ola bilməz!"
@@ -75,84 +74,100 @@ public final class Ticket {
         }
 
         //OPEN den IN_PROGRESS e
-       if(this.status == TicketStatus.OPEN && newStatus != TicketStatus.IN_PROGRESS){
-           throw new IllegalStateException(
-                   "OPEN statusundan yalnız IN_PROGRESS statusuna keçmək olar!"
-           );
-       }
+        if (this.status == TicketStatus.OPEN && newStatus != TicketStatus.IN_PROGRESS) {
+            throw new IllegalStateException(
+                    "OPEN statusundan yalnız IN_PROGRESS statusuna keçmək olar!"
+            );
+        }
 
-       if (this.status == TicketStatus.IN_PROGRESS && newStatus != TicketStatus.CLOSED){
-           throw new IllegalStateException(
-                   "IN_PROGRESS statusundan yalnız CLOSED statusuna keçmək olar!"
-           );
-       }
+        if (this.status == TicketStatus.IN_PROGRESS && newStatus != TicketStatus.CLOSED) {
+            throw new IllegalStateException(
+                    "IN_PROGRESS statusundan yalnız CLOSED statusuna keçmək olar!"
+            );
+        }
 
-       if(this.status == TicketStatus.CLOSED && newStatus != TicketStatus.OPEN){
-           throw new IllegalStateException(
-                   "CLOSED statusundan yalnız OPEN statusuna keçmək olar!"
-           );
-       }
+        if (this.status == TicketStatus.CLOSED && newStatus != TicketStatus.OPEN) {
+            throw new IllegalStateException(
+                    "CLOSED statusundan yalnız OPEN statusuna keçmək olar!"
+            );
+        }
         this.status = newStatus;
 
 
-       /*
- * Ticket Status Lifecycle
- *
- *          START
- *            |
- *            v
- *       +----------+
- *       |   OPEN   | <---------+
- *       +----------+           |
- *            |                 |
- *            v                 |
- *     +-------------+          |
- *     | IN_PROGRESS |          | Reopen
- *     +-------------+          |
- *            |                 |
- *            v                 |
- *       +----------+           |
- *       |  CLOSED  | ----------+
- *       +----------+
- *
- * Allowed transitions:
- * OPEN        -> IN_PROGRESS
- * IN_PROGRESS -> CLOSED
- * CLOSED      -> OPEN (Reopen)
+        /*
+         * Ticket Status Lifecycle
+         *
+         *          START
+         *            |
+         *            v
+         *       +----------+
+         *       |   OPEN   | <---------+
+         *       +----------+           |
+         *            |                 |
+         *            v                 |
+         *     +-------------+          |
+         *     | IN_PROGRESS |          | Reopen
+         *     +-------------+          |
+         *            |                 |
+         *            v                 |
+         *       +----------+           |
+         *       |  CLOSED  | ----------+
+         *       +----------+
+         *
+         * Allowed transitions:
+         * OPEN        -> IN_PROGRESS
+         * IN_PROGRESS -> CLOSED
+         * CLOSED      -> OPEN (Reopen)
 
-        */
+         */
     }
 
 
     public void updateTicket(
             String newTitle,
             String newDescription,
-            TicketPriority newTicketPriority)
-    {
+            TicketPriority newTicketPriority) {
 
-        if (newTitle == null || newTitle.isBlank()){
+        if (newTitle == null || newTitle.isBlank()) {
             throw new IllegalArgumentException("Biletin başlığı boş ola bilməz!");
         }
 
 
-            if(newTicketPriority == null){
-                throw  new IllegalArgumentException("Priority boş ola bilməz!");
-            }
+        if (newTicketPriority == null) {
+            throw new IllegalArgumentException("Priority boş ola bilməz!");
+        }
 
-            this.title = newTitle.trim();
-            this.description = newDescription == null ? "" : newDescription;
-            this.ticketPriority = newTicketPriority;
+        this.title = newTitle.trim();
+        this.description = newDescription == null ? "" : newDescription.trim();
+        this.ticketPriority = newTicketPriority;
 
     }
 
 
-        //Burada getter metodundan istifade ederek private valuelarimizi oxuya bilceyik
-        public Long getId() { return id; } // Ticketin IDsin qaytarir
-        public String getTitle() { return title; } // Ticketin adin qaytarir
-        public String getDescription() { return description; } // Ticketin haqqda yazilmish melumatlari qaytarir
-        public TicketStatus getStatus() { return status; } //Ticketin hazirki statusunu qaytarir
-        public TicketPriority getPriority() { return ticketPriority; } // Ticketin prioritetini qaytarir
-        public LocalDateTime getCreatedAt() { return createdAt; }   // Ticketin hansi saatda ve tarixde yarandigini qaytarir
+    //Burada getter metodundan istifade ederek private valuelarimizi oxuya bilceyik
+    public Long getId() {
+        return id;
+    } // Ticketin IDsin qaytarir
+
+    public String getTitle() {
+        return title;
+    } // Ticketin adin qaytarir
+
+    public String getDescription() {
+        return description;
+    } // Ticketin haqqda yazilmish melumatlari qaytarir
+
+    public TicketStatus getStatus() {
+        return status;
+    } //Ticketin hazirki statusunu qaytarir
+
+    public TicketPriority getPriority() {
+        return ticketPriority;
+    } // Ticketin prioritetini qaytarir
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }   // Ticketin hansi saatda ve tarixde yarandigini qaytarir
 
     /* Sual yarana bilerki, niye getId() ichinde return istifade edirik?
      * return ID-ni metodu chagiran koda qaytarir. Meselen, hemin ID-ni
@@ -160,20 +175,19 @@ public final class Ticket {
      * System.out.println() ise ID-ni sadece ekrana chap edir.*/
 
 
-
     // toString() Object class-indan gelen metoddur. Biz burda override edirik ki,
     // Ticket-in melumatlarini oxuna bilen String kimi geri qaytaraq.
     @Override
-                public String toString(){
-            return "Ticket{id = " + id
-                    + ", title = '" + title + '\''
-                    + ", description = " + description
-                    + ", status = " + status
-                    + ", priority = " + ticketPriority
-                    + ", createdAt = " + createdAt.format(
-                                            DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
-                    + '}';
-        }
+    public String toString() {
+        return "Ticket{id = " + id
+                + ", title = '" + title + '\''
+                + ", description = " + description
+                + ", status = " + status
+                + ", priority = " + ticketPriority
+                + ", createdAt = " + createdAt.format(
+                DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
+                + '}';
+    }
 
 
 }

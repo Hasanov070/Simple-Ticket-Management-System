@@ -167,7 +167,7 @@ public class TicketServiceTest {
     }
 
     @Test
-    void getTicketByStatusTest(){
+    void getTicketsByStatusTest(){
         TicketService ticketService = new TicketService();
         ticketService.createTicket(
                 1001L,
@@ -199,7 +199,7 @@ public class TicketServiceTest {
 * ticketlerden ikisi OPENdirse. O zaman result olaraq bize 2 qaytarmlidi*/
 
         // Act
-        List<Ticket> result = ticketService.getTicketByStatus(
+        List<Ticket> result = ticketService.getTicketsByStatus(
                 TicketStatus.OPEN
         );
 
