@@ -20,7 +20,8 @@ public class TicketMenu {
   TicketService obyektine baglana bilmez. Amma bu o demek deilki ichinde melumatlari deyishmek olmaz,
   ancaq fieldin bashqa obyektine yoneldirilmesini qadagan edir.
   * */
-    private Scanner scanner;
+    private final Scanner scanner; // Biz burda final edirik ki, constructor bu field e Scanner verdikde bashqa
+    // Scanner menimsetmek olmur. Eyni Scanner uzerinde nextLine() cagirmaq ishleyir.
 // Scanner - java hazir class in adidir
 // scanner - biz verdiyimiz fieldin adidir.
 
@@ -237,19 +238,13 @@ public class TicketMenu {
      * ekranda gosterek ona gore de biz printTickets metodunu yaratmishiq*/
     private void printTickets(List<Ticket> tickets) {
 
-        if (tickets.isEmpty()) {
+        if(tickets.isEmpty()){
             System.out.println("Bilet tapılmadı.");
-        } else {
-            int i = 0;
-            /*Eger siyahi bosh deilse, ichersiindeki butun ticketleri bir bir gostermek isteyirik
-             * int i = 0, birinci ticketden bashlayir
-             * tickets.size neche ticket oldugunu gosterir
-             * tickets.get(i) siyahdindan hemin nomreli ticketi goturur*/
-            while (i < tickets.size()) {
-                System.out.println(tickets.get(i));
+            return;
+        }
 
-                i++;
-            }
+        for (Ticket ticket : tickets){
+            System.out.println(ticket);
         }
     }
 
@@ -320,7 +315,7 @@ public class TicketMenu {
             } else if (priorityChoice.equals("3")) {
                 return TicketPriority.HIGH;
             } else {
-                System.out.println("Yanlış seçim! Yenidən cəhd edin. 1 və 3 arası verilmiş statuslardan seçin");
+                System.out.println("Yanlış seçim! Yenidən cəhd edin. 1 və 3 arası verilmiş priotylərdən seçin");
             }
         }
     }
