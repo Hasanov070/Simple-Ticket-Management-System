@@ -507,4 +507,68 @@ public class TicketServiceTest {
                 )
         );
     }
+// updateTicket boş title ilə → IllegalArgumentException.
+    @Test
+    void rejectsUpdateWithBlankTitle() {
+        // Burda evvelce duzgun melumatlarla bir ticket yaradiriq ki,
+        // sonra hemin ticketi bosh bashliqla update etmeyi yoxlaya bilek.
+        Long id = 1001L;
+        ticketService.createTicket(
+                id,
+                "Internet problem",
+                "Router is offline",
+                TicketPriority.HIGH
+        );
+
+        // Indi bashliq uchun sadece boshluq veririk. ID movcuddur ve
+        // priority duzgundur. Ona gore bosh bashliga gore
+        // IllegalArgumentException atilmagini gozleyirik.
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> ticketService.updateTicket(
+                        id,
+                        "   ",
+                        "Updated description",
+                        TicketPriority.LOW
+                )
+        );
+
+        // Sual yarana biler ki, xeta atildisa, niye field-leri bir de yoxlayiriq?
+        // Metod evvel priority-ni deyishib sonra xeta ata biler.
+        // Ona gore ticketi yeniden oxuyuruq ve bashliq, description,
+        // priority-nin evvelki kimi qaldigini yoxlayiriq.
+        Ticket ticket = ticketService.getTicketById(id);
+        assertEquals("Internet problem", ticket.getTitle());
+        assertEquals("Router is offline", ticket.getDescription());
+        assertEquals(TicketPriority.HIGH, ticket.getPriority());
+    }
+
+    @Test
+    void trimsTitleAndStoresNullDescriptionAsEmptyString() {
+        // Burda bashligin evvelinde ve sonunda qesden boshluq qoyuruq.
+        // Description uchun null veririk ki, nece saxlandigini yoxlayaq.
+        Ticket ticket = ticketService.createTicket(
+                1001L,
+                "  Internet problem  ",
+                null,
+                TicketPriority.HIGH
+        );
+
+        // trim() kenardaki boshluqlari silir. Sozlerin arasindaki boshluq qalir.
+        assertEquals("Internet problem", ticket.getTitle());
+
+        // null description bosh String kimi saxlanmalidir.
+        assertEquals("", ticket.getDescription());
+    }
+
+    @Test
+    void ticketNotFoundTest() {
+        // Service boshdur. Bu ID ile axtaranda ticket tapilmamalidir.
+        assertThrows(
+                TicketNotFoundException.class,
+                () -> ticketService.getTicketById(99999L)
+        );
+    }
+
+
 }
